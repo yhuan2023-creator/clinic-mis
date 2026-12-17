@@ -1,0 +1,128 @@
+.booking { padding: 24rpx 24rpx 0; }
+
+.summary { padding: 28rpx; }
+.summary-top { display: flex; align-items: center; gap: 20rpx; }
+.doc-avatar {
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #e5f6f3, #e8f1fd);
+  color: #0f7f77;
+  font-size: 34rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.doc-line { display: flex; align-items: center; gap: 12rpx; }
+.doc-name { font-size: 32rpx; font-weight: 700; }
+.doc-dept { margin-top: 7rpx; font-size: 23rpx; color: var(--muted); }
+.summary .divider { margin: 24rpx 0 12rpx; }
+.sum-row { display: flex; justify-content: space-between; padding: 12rpx 0; font-size: 25rpx; }
+.sum-label { color: var(--muted); }
+.fee { color: #0b766f; font-weight: 600; }
+
+.patient-list { padding: 0 2rpx; }
+.patient-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  border: 2rpx solid transparent;
+}
+.patient-card.active { border-color: #2aa79b; background: #f5fdfb; }
+.radio {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  border: 2rpx solid #c8d7e2;
+  margin-top: 4rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36rpx;
+}
+.patient-card.active .radio { border-color: #0f8f86; }
+.radio-dot { width: 20rpx; height: 20rpx; border-radius: 50%; background: #0f8f86; }
+.patient-line { display: flex; align-items: center; gap: 10rpx; }
+.patient-name { font-size: 29rpx; font-weight: 700; }
+.patient-meta { margin-top: 8rpx; font-size: 23rpx; color: #5f7a8f; }
+.patient-id { margin-top: 6rpx; font-size: 21rpx; color: #93a6b5; }
+
+.add-link {
+  text-align: center;
+  padding: 20rpx;
+  font-size: 25rpx;
+  color: #1f6fd0;
+}
+.add-empty { padding: 44rpx 30rpx; }
+.add-btn { width: 300rpx; margin: 26rpx auto 0; height: 80rpx; }
+
+.contact-card { padding: 22rpx 26rpx; }
+.contact-input { height: 56rpx; font-size: 28rpx; }
+.contact-tip { margin-top: 8rpx; }
+
+.agree { display: flex; align-items: flex-start; gap: 14rpx; padding: 26rpx 8rpx; }
+.check {
+  width: 34rpx;
+  height: 34rpx;
+  flex: 0 0 34rpx;
+  border-radius: 8rpx;
+  border: 2rpx solid #c4d4e0;
+  color: #fff;
+  font-size: 22rpx;
+  line-height: 30rpx;
+  text-align: center;
+  margin-top: 2rpx;
+}
+.check.checked { background: #0f8f86; border-color: #0f8f86; }
+.agree-text { font-size: 21rpx; color: #7c90a0; line-height: 1.65; }
+
+.bottom-space { height: 180rpx; }
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 18rpx 26rpx calc(18rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.97);
+  border-top: 1rpx solid #e8f0f5;
+}
+.pay-note { margin-top: 4rpx; font-size: 25rpx; font-weight: 600; color: #0b766f; }
+.submit-btn { width: 280rpx; height: 86rpx; flex: 0 0 280rpx; }
+.submit-btn.is-disabled { background: #cfdce6; box-shadow: none; }
+
+.success-page {
+  min-height: 100vh;
+  padding: 80rpx 32rpx;
+  background: radial-gradient(circle at 50% 0, #dff5f1, #f3f7fb 46%);
+}
+.success-card { padding: 52rpx 36rpx 36rpx; text-align: center; }
+.success-icon {
+  width: 116rpx;
+  height: 116rpx;
+  border-radius: 50%;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #0f8f86, #2aa79b);
+  color: #fff;
+  font-size: 56rpx;
+  line-height: 116rpx;
+  box-shadow: 0 14rpx 32rpx rgba(15, 143, 134, 0.28);
+}
+.success-title { margin-top: 26rpx; font-size: 40rpx; font-weight: 700; }
+.success-sub { margin-top: 12rpx; font-size: 23rpx; color: var(--muted); line-height: 1.7; }
+.success-info {
+  margin: 34rpx 0 30rpx;
+  padding: 20rpx 24rpx;
+  text-align: left;
+  background: #f7fbfd;
+  border-radius: 18rpx;
+}
+.info-row { display: flex; justify-content: space-between; gap: 20rpx; padding: 11rpx 0; font-size: 24rpx; }
+.info-label { color: var(--muted); flex: 0 0 100rpx; }
+.info-value { font-weight: 700; color: #0b766f; }
+.success-btn { width: 100%; margin-top: 16rpx; }

@@ -1,0 +1,68 @@
+<view class="page profile">
+  <view class="hero">
+    <view class="glow"></view>
+    <view class="user-row">
+      <view class="avatar">{{initial}}</view>
+      <view class="grow">
+        <view class="user-name">{{user.nickname || '微信用户'}}</view>
+        <view class="user-sub">{{user.realName || '门诊预约用户'}}</view>
+        <view class="user-role">小程序患者</view>
+      </view>
+      <view class="edit-chip" bindtap="goPatients">就诊人</view>
+    </view>
+
+    <view class="hero-stats">
+      <view class="stat" bindtap="goPatients">
+        <text class="stat-num">{{patients.length}}</text>
+        <text class="stat-label">就诊人</text>
+      </view>
+      <view class="stat" bindtap="goAppointments">
+        <text class="stat-num">{{counts.booked}}</text>
+        <text class="stat-label">待就诊</text>
+      </view>
+      <view class="stat" bindtap="goAppointments">
+        <text class="stat-num">{{counts.checked}}</text>
+        <text class="stat-label">已签到</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu card">
+    <view class="menu-item" bindtap="goPatients">
+      <view class="menu-icon teal">人</view>
+      <view class="grow">
+        <view class="menu-title">就诊人管理</view>
+        <view class="menu-sub">绑定本人或家属，维护就诊档案</view>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="divider"></view>
+    <view class="menu-item" bindtap="goAppointments">
+      <view class="menu-icon blue">约</view>
+      <view class="grow">
+        <view class="menu-title">我的预约</view>
+        <view class="menu-sub">查看预约、签到状态与取消记录</view>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="divider"></view>
+    <view class="menu-item" bindtap="showRules">
+      <view class="menu-icon amber">规</view>
+      <view class="grow">
+        <view class="menu-title">预约规则</view>
+        <view class="menu-sub">收费方式、取消时限与就诊提醒</view>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="clinic card">
+    <view class="clinic-title">仁心门诊部</view>
+    <view class="clinic-sub">基层门诊 · 医保定点 · 普内 / 普外 / 中医</view>
+    <view class="clinic-row"><text class="clinic-label">门诊时间</text><text>上午 08:00-12:00 · 下午 14:00-17:30</text></view>
+    <view class="clinic-row"><text class="clinic-label">挂号方式</text><text>线上预约锁号，到院收费窗口缴费取号</text></view>
+  </view>
+
+  <view class="logout" bindtap="logout">退出登录</view>
+  <view class="version">仁心门诊 · 在线预约 v1.0</view>
+</view>

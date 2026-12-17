@@ -1,0 +1,41 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/schedule/schedule",
+    "pages/booking/booking",
+    "pages/appointments/appointments",
+    "pages/patients/patients",
+    "pages/profile/profile",
+    "pages/login/login"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#0c2942",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "仁心门诊",
+    "backgroundColor": "#f3f7fb",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#6b7f90",
+    "selectedColor": "#0f6f68",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "预约挂号"
+      },
+      {
+        "pagePath": "pages/appointments/appointments",
+        "text": "我的预约"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

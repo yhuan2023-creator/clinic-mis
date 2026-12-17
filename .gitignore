@@ -1,0 +1,14 @@
+.env
+.runtime/
+.cache/
+.tools/
+.edge-tmp/
+.dsh-office-*/
+frontend/node_modules/
+frontend/dist/
+backend/target/
+dist/
+miniprogram/project.private.config.json
+*.log
+*.pid
+.idea/

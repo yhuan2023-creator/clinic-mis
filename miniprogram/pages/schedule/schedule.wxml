@@ -1,0 +1,86 @@
+<view class="page detail" wx:if="{{schedule}}">
+  <view class="doctor-hero">
+    <view class="hero-avatar">{{schedule.initial}}</view>
+    <view class="hero-main">
+      <view class="hero-name-line">
+        <text class="hero-name">{{schedule.doctorName}}</text>
+        <text class="tag tag-amber" wx:if="{{schedule.visitType === 'EXPERT'}}">专家号</text>
+        <text class="tag tag-blue" wx:else>普通号</text>
+      </view>
+      <view class="hero-dept">{{schedule.deptName}}</view>
+      <view class="hero-time">{{schedule.dateLabel}} {{schedule.week}} · {{schedule.periodText}} {{schedule.timeRange}}</view>
+    </view>
+  </view>
+
+  <view class="tips card">
+    <view class="tip-item">
+      <text class="tip-icon">号</text>
+      <view class="grow">
+        <view class="tip-title">预约只锁号，不收取费用</view>
+        <view class="tip-desc">到院后请先到收费窗口缴费取号，再前往诊室候诊</view>
+      </view>
+    </view>
+    <view class="divider"></view>
+    <view class="tip-item">
+      <text class="tip-icon">退</text>
+      <view class="grow">
+        <view class="tip-title">就诊前 2 小时可取消</view>
+        <view class="tip-desc">取消后号源自动释放；就诊当天请提前 15 分钟到院</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">选择就诊时段</view>
+
+  <view wx:if="{{loadingSlots}}" class="slot-grid">
+    <view class="slot-item skeleton" wx:for="{{[1,2,3,4,5,6]}}" wx:key="*this"></view>
+  </view>
+
+  <view wx:elif="{{slots.length === 0}}" class="empty">
+    <view class="empty-icon">时</view>
+    <view class="empty-title">该排班暂无可选号源</view>
+  </view>
+
+  <view wx:else class="slot-grid">
+    <view
+      wx:for="{{slots}}"
+      wx:key="id"
+      class="slot-item {{selectedSlotId === item.id ? 'active' : ''}} {{item.disabled ? 'disabled' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="selectSlot">
+      <text class="slot-time">{{item.timeText}}</text>
+      <text class="slot-state">{{item.stateText}}</text>
+    </view>
+  </view>
+
+  <view class="legend">
+    <view class="legend-item"><text class="dot dot-open"></text>可预约</view>
+    <view class="legend-item"><text class="dot dot-full"></text>已约满 / 已关闭</view>
+  </view>
+
+  <view class="bottom-space"></view>
+
+  <view class="bottom-bar">
+    <view class="chosen" wx:if="{{selectedSlot}}">
+      <view class="chosen-label">已选时段</view>
+      <view class="chosen-value">{{selectedSlot.timeText}} · {{schedule.periodText}}</view>
+    </view>
+    <view class="chosen" wx:else>
+      <view class="chosen-label">请选择就诊时段</view>
+      <view class="chosen-value muted">点击上方时间段</view>
+    </view>
+    <view
+      class="btn-primary next-btn {{!selectedSlotId ? 'is-disabled' : ''}}"
+      bindtap="next">
+      {{patients.length ? '下一步' : '先添加就诊人'}}
+    </view>
+  </view>
+</view>
+
+<view wx:else class="page">
+  <view class="empty">
+    <view class="empty-icon">诊</view>
+    <view class="empty-title">{{errorText || '加载中…'}}</view>
+    <view class="btn-ghost back-btn" bindtap="back">返回</view>
+  </view>
+</view>

@@ -1,0 +1,64 @@
+# =====================================================================
+# 生产 / 交付环境配置（启动时加 --spring.profiles.active=prod）
+#
+# 所有敏感项都没有默认值，缺少时应用会拒绝启动。
+# 在项目根目录的 .env 中填写，或用系统环境变量注入。
+# =====================================================================
+
+server:
+  port: ${CLINIC_PORT:8080}
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3307/clinic?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true}
+    username: ${DB_USERNAME:clinic}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 5000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+    default-property-inclusion: non_null
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=5000,expireAfterWrite=60s
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 3600
+
+clinic:
+  demo:
+    enabled: false
+  bootstrap:
+    # 首次启动且数据库没有任何用户时，创建这一个管理员；已有用户则跳过
+    username: ${CLINIC_ADMIN_USERNAME:admin}
+    password: ${CLINIC_ADMIN_PASSWORD}
+  crypto:
+    aes-key: ${CLINIC_AES_KEY}
+    hmac-key: ${CLINIC_HMAC_KEY}
+  jwt:
+    secret: ${CLINIC_JWT_SECRET}
+    expire-hours: 12
+  insurance:
+    timeout-ms: 3000
+    settle-path: /api/insurance/mock
+  miniprogram:
+    appid: ${WX_APPID:}
+    secret: ${WX_SECRET:}
+    # 交付/生产环境必须接真实微信登录
+    mock: false
+    login-url: https://api.weixin.qq.com/sns/jscode2session
+
+logging:
+  level:
+    root: INFO
+    com.clinic: INFO
+    org.springframework.security: WARN

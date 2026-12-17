@@ -1,0 +1,11 @@
+
+.head-actions[data-v-5366f757] { display: flex; gap: 8px;
+}
+.sub-text[data-v-5366f757] { color: var(--muted); font-size: 11px; margin-top: 2px;
+}
+.range-sep[data-v-5366f757] { color: var(--muted); margin: 0 6px;
+}
+.form-hint[data-v-5366f757] { margin-left: 8px; color: var(--muted); font-size: 12px;
+}
+.text-danger[data-v-5366f757] { color: #d9534f; font-weight: 700;
+}

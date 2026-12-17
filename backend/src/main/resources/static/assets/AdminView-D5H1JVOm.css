@@ -1,0 +1,17 @@
+
+.admin-tabs[data-v-3eb8dd78] .el-tabs__item { font-weight: 600;
+}
+.pager[data-v-3eb8dd78] { display: flex; justify-content: flex-end; margin-top: 16px;
+}
+.user-cell[data-v-3eb8dd78] { display: flex; align-items: center; gap: 10px;
+}
+.user-cell .avatar[data-v-3eb8dd78] { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #2f7de1, #169c93); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;
+}
+.user-cell > div[data-v-3eb8dd78]:last-child { display: flex; flex-direction: column; gap: 2px;
+}
+.user-cell strong[data-v-3eb8dd78] { font-size: 12px;
+}
+.user-cell span[data-v-3eb8dd78] { font-size: 10px; color: var(--muted);
+}
+.audit-detail[data-v-3eb8dd78] { margin: 0; padding: 12px 16px; background: #f7fafc; border-radius: 8px; font-size: 11px; color: #4d6478; white-space: pre-wrap; word-break: break-all; max-height: 260px; overflow: auto;
+}

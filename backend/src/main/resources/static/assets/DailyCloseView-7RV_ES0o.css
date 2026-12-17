@@ -1,0 +1,23 @@
+
+.close-hero[data-v-ce4eb933] { display: flex; align-items: center; gap: 16px; padding: 20px 22px; border-radius: 12px; background: linear-gradient(120deg, #eef6ff, #f2fbf8); border: 1px solid #dcebf8; margin-bottom: 16px;
+}
+.close-hero.done[data-v-ce4eb933] { background: linear-gradient(120deg, #eefaf3, #f4fbf7); border-color: #cdecd9;
+}
+.hero-icon[data-v-ce4eb933] { width: 52px; height: 52px; border-radius: 14px; background: #fff; color: #2f7de1; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 4px 14px rgba(47, 125, 225, .12);
+}
+.close-hero.done .hero-icon[data-v-ce4eb933] { color: #16a394;
+}
+.hero-main[data-v-ce4eb933] { flex: 1;
+}
+.hero-date[data-v-ce4eb933] { font-size: 21px; font-weight: 800; letter-spacing: .2px; color: var(--ink);
+}
+.hero-sub[data-v-ce4eb933] { font-size: 11px; color: var(--muted); margin-top: 5px;
+}
+.hero-amount[data-v-ce4eb933] { text-align: right;
+}
+.hero-amount span[data-v-ce4eb933] { display: block; font-size: 10px; color: var(--muted); margin-bottom: 3px;
+}
+.hero-amount strong[data-v-ce4eb933] { font-size: 24px; color: #d9534f; letter-spacing: -.4px;
+}
+.close-stats[data-v-ce4eb933] { margin-bottom: 16px;
+}

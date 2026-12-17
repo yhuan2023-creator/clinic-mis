@@ -1,0 +1,97 @@
+<view class="page booking" wx:if="{{!success}}">
+  <view class="summary card">
+    <view class="summary-top">
+      <view class="doc-avatar">{{schedule.initial}}</view>
+      <view class="grow">
+        <view class="doc-line">
+          <text class="doc-name">{{schedule.doctorName}}</text>
+          <text class="tag tag-blue">{{schedule.visitType === 'EXPERT' ? '专家号' : '普通号'}}</text>
+        </view>
+        <view class="doc-dept">{{schedule.deptName}}</view>
+      </view>
+    </view>
+    <view class="divider"></view>
+    <view class="summary-rows">
+      <view class="sum-row"><text class="sum-label">就诊日期</text><text>{{schedule.dateLabel}} {{schedule.week}}</text></view>
+      <view class="sum-row"><text class="sum-label">就诊时段</text><text>{{slotTime}} · {{schedule.periodText}}</text></view>
+      <view class="sum-row"><text class="sum-label">挂号费用</text><text class="fee">到院窗口缴纳</text></view>
+    </view>
+  </view>
+
+  <view class="section-title">选择就诊人</view>
+
+  <view wx:if="{{patients.length === 0}}" class="empty card add-empty">
+    <view class="empty-icon">人</view>
+    <view class="empty-title">还没有就诊人</view>
+    <view class="small">请先绑定就诊人档案后再预约</view>
+    <view class="btn-primary add-btn" bindtap="addPatient">添加就诊人</view>
+  </view>
+
+  <view wx:else class="patient-list">
+    <view
+      wx:for="{{patients}}"
+      wx:key="id"
+      class="patient-card card {{selectedPatientId === item.id ? 'active' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="selectPatient">
+      <view class="radio"><view class="radio-dot" wx:if="{{selectedPatientId === item.id}}"></view></view>
+      <view class="grow">
+        <view class="patient-line">
+          <text class="patient-name">{{item.name}}</text>
+          <text class="tag tag-teal" wx:if="{{item.isDefault}}">默认</text>
+          <text class="tag tag-gray" wx:if="{{item.relation === 'FAMILY'}}">家属</text>
+        </view>
+        <view class="patient-meta">{{item.genderText}} · {{item.age}} 岁 · {{item.phone}}</view>
+        <view class="patient-id">身份证 {{item.idCard}}</view>
+      </view>
+    </view>
+    <view class="add-link" bindtap="addPatient">+ 添加其他就诊人</view>
+  </view>
+
+  <view class="section-title">联系手机</view>
+  <view class="card contact-card">
+    <input
+      class="contact-input"
+      type="number"
+      maxlength="11"
+      value="{{contactPhone}}"
+      placeholder="选填，默认使用就诊人建档手机号"
+      bindinput="onPhoneInput" />
+    <view class="tiny muted contact-tip">用于接收预约变更通知，不会对外展示</view>
+  </view>
+
+  <view class="agree">
+    <view class="check {{agreed ? 'checked' : ''}}" bindtap="toggleAgree">{{agreed ? '✓' : ''}}</view>
+    <view class="agree-text" bindtap="toggleAgree">我已阅读并同意预约规则：预约不收费，到院缴费取号；就诊前 2 小时可取消。</view>
+  </view>
+
+  <view class="bottom-space"></view>
+
+  <view class="bottom-bar">
+    <view class="grow">
+      <view class="tiny muted">预约成功后请在就诊日提前到院</view>
+      <view class="pay-note">窗口缴费取号</view>
+    </view>
+    <view class="btn-primary submit-btn {{submitting ? 'is-disabled' : ''}}" bindtap="submit">
+      {{submitting ? '提交中…' : '确认预约'}}
+    </view>
+  </view>
+</view>
+
+<view class="success-page" wx:else>
+  <view class="success-card card">
+    <view class="success-icon">✓</view>
+    <view class="success-title">预约成功</view>
+    <view class="success-sub">请按预约时间到院，先到收费窗口缴费取号</view>
+
+    <view class="success-info">
+      <view class="info-row"><text class="info-label">预约号</text><text class="info-value">{{appointmentNo}}</text></view>
+      <view class="info-row"><text class="info-label">医生</text><text>{{schedule.doctorName}} · {{schedule.deptName}}</text></view>
+      <view class="info-row"><text class="info-label">时间</text><text>{{schedule.dateLabel}} {{slotTime}}</text></view>
+      <view class="info-row"><text class="info-label">就诊人</text><text>{{patientName}}</text></view>
+    </view>
+
+    <view class="btn-primary success-btn" bindtap="goAppointments">查看我的预约</view>
+    <view class="btn-ghost success-btn" bindtap="goHome">返回首页</view>
+  </view>
+</view>

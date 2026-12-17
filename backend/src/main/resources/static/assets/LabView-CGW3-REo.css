@@ -1,0 +1,17 @@
+
+.stat-card[data-v-ef065096] { align-items: center;
+}
+.item-chip[data-v-ef065096] { display: inline-block; background: #f1f6fa; border-radius: 5px; padding: 2px 7px; margin: 2px 5px 2px 0; font-size: 11px; color: #4e6579;
+}
+.pager[data-v-ef065096] { display: flex; justify-content: flex-end; margin-top: 16px;
+}
+.report-head[data-v-ef065096] { display: flex; align-items: center; justify-content: space-between; background: #f5f9fc; border: 1px solid #e2edf6; border-radius: 10px; padding: 11px 14px; margin-bottom: 14px;
+}
+.report-head > div[data-v-ef065096] { display: flex; flex-direction: column; gap: 4px;
+}
+.report-head strong[data-v-ef065096] { font-size: 15px;
+}
+.report-head span[data-v-ef065096] { font-size: 11px; color: var(--muted);
+}
+.auto-tip[data-v-ef065096] { display: flex; align-items: center; gap: 7px; margin-top: 12px; padding: 9px 12px; background: #f0f8ff; border-radius: 8px; font-size: 11px; color: #4d7695;
+}

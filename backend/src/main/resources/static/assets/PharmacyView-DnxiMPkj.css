@@ -1,0 +1,19 @@
+
+.main-tabs[data-v-087b5218] .el-tabs__header { margin-bottom: 14px;
+}
+.main-tabs[data-v-087b5218] .el-tabs__item { font-weight: 600;
+}
+.pager[data-v-087b5218] { display: flex; justify-content: flex-end; margin-top: 16px;
+}
+.rx-head[data-v-087b5218] { display: flex; align-items: center; gap: 12px; background: #f5f9fc; border: 1px solid #e2edf6; border-radius: 10px; padding: 12px 14px; margin-bottom: 16px;
+}
+.rh-avatar[data-v-087b5218] { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #2f7de1, #169c93); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px;
+}
+.rh-info[data-v-087b5218] { flex: 1; display: flex; flex-direction: column; gap: 4px;
+}
+.rh-info strong[data-v-087b5218] { font-size: 15px;
+}
+.rh-info span[data-v-087b5218] { font-size: 11px; color: var(--muted);
+}
+.drug-chip[data-v-087b5218] { display: inline-block; background: #f1f6fa; border-radius: 5px; padding: 2px 7px; margin: 2px 5px 2px 0; font-size: 11px; color: #4e6579;
+}

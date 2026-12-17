@@ -1,0 +1,29 @@
+
+.main-tabs[data-v-a56308f3] .el-tabs__header { margin-bottom: 14px;
+}
+.main-tabs[data-v-a56308f3] .el-tabs__item { font-size: 14px; font-weight: 600;
+}
+.pager[data-v-a56308f3] { display: flex; justify-content: flex-end; margin-top: 16px;
+}
+.patient-banner[data-v-a56308f3] {
+  display: flex; align-items: center; gap: 12px; background: #f5f9fc; border: 1px solid #e2edf6;
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 18px;
+}
+.pb-avatar[data-v-a56308f3] { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #2f7de1, #169c93); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px;
+}
+.patient-banner > div[data-v-a56308f3]:nth-child(2) { flex: 1; display: flex; flex-direction: column; gap: 3px;
+}
+.patient-banner strong[data-v-a56308f3] { font-size: 15px;
+}
+.patient-banner span[data-v-a56308f3] { font-size: 11.5px; color: var(--muted);
+}
+.tri[data-v-a56308f3] { font-size: 11px; padding: 2px 7px; border-radius: 9px; font-weight: 600;
+}
+.tri-1[data-v-a56308f3] { background: #fdecea; color: #c0392b;
+}
+.tri-2[data-v-a56308f3] { background: #fdf1e3; color: #b45309;
+}
+.tri-3[data-v-a56308f3] { background: #eaf4ff; color: #2f6fb5;
+}
+.tri-4[data-v-a56308f3] { background: #eef8f1; color: #2d7a46;
+}

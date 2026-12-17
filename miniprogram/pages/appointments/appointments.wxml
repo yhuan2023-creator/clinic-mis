@@ -1,0 +1,68 @@
+<view class="page appts">
+  <view class="head">
+    <view class="head-title">我的预约</view>
+    <view class="head-sub">预约记录与到院签到状态</view>
+    <view class="head-stats">
+      <view class="stat"><text class="stat-num">{{counts.booked}}</text><text class="stat-label">待就诊</text></view>
+      <view class="stat"><text class="stat-num">{{counts.checked}}</text><text class="stat-label">已签到</text></view>
+      <view class="stat"><text class="stat-num">{{counts.cancelled}}</text><text class="stat-label">已取消</text></view>
+    </view>
+  </view>
+
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="value"
+      class="tab {{activeTab === item.value ? 'active' : ''}}"
+      data-value="{{item.value}}"
+      bindtap="selectTab">{{item.label}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="list">
+    <view class="card skeleton" wx:for="{{[1,2,3]}}" wx:key="*this"></view>
+  </view>
+
+  <view wx:elif="{{visible.length === 0}}" class="empty">
+    <view class="empty-icon">约</view>
+    <view class="empty-title">暂无{{activeTab === 'ALL' ? '' : currentTabLabel}}预约</view>
+    <view class="small">去首页看看医生排班吧</view>
+    <view class="btn-primary go-btn" bindtap="goHome">去预约</view>
+  </view>
+
+  <view wx:else class="list">
+    <view wx:for="{{visible}}" wx:key="id" class="appt-card card">
+      <view class="appt-top">
+        <view class="date-block">
+          <text class="date-md">{{item.monthDay}}</text>
+          <text class="date-week">{{item.week}}</text>
+        </view>
+        <view class="grow">
+          <view class="doc-line">
+            <text class="doc-name">{{item.doctorName}}</text>
+            <text class="tag {{item.statusClass}}">{{item.statusText}}</text>
+          </view>
+          <view class="dept">{{item.deptName}} · {{item.visitType === 'EXPERT' ? '专家号' : '普通号'}}</view>
+          <view class="time-row">
+            <text class="time">{{item.timeText}}</text>
+            <text class="period">{{item.periodText}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="divider"></view>
+
+      <view class="appt-bottom">
+        <view class="appt-no">
+          <text class="muted tiny">预约号</text>
+          <text class="no">{{item.appointmentNo}}</text>
+        </view>
+        <view class="actions">
+          <view wx:if="{{item.canCancel}}" class="btn-mini ghost" data-id="{{item.id}}" bindtap="cancel">取消预约</view>
+          <view wx:if="{{item.registrationId}}" class="btn-mini done">已转挂号 #{{item.registrationId}}</view>
+        </view>
+      </view>
+
+      <view wx:if="{{item.status === 'BOOKED'}}" class="hint">请于就诊日提前到收费窗口缴费取号</view>
+    </view>
+  </view>
+</view>

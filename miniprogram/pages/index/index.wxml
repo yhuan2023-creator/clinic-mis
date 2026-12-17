@@ -1,0 +1,89 @@
+<view class="page home">
+  <view class="home-hero">
+    <view class="glow"></view>
+    <view class="between hero-top">
+      <view>
+        <view class="hello">{{greeting}}，{{displayName}}</view>
+        <view class="hello-sub">今天想看的科室，提前约个号</view>
+      </view>
+      <view class="my-appt" bindtap="goAppointments">
+        <view class="my-appt-icon">约</view>
+        <text>我的预约</text>
+      </view>
+    </view>
+
+    <view class="notice">
+      <text class="notice-dot"></text>
+      <text>预约只锁号不收费，到院后请先到收费窗口缴费取号</text>
+    </view>
+  </view>
+
+  <view class="date-strip">
+    <scroll-view scroll-x class="date-scroll" enhanced show-scrollbar="{{false}}">
+      <view
+        wx:for="{{dates}}"
+        wx:key="date"
+        class="date-item {{activeDate === item.date ? 'active' : ''}}"
+        data-date="{{item.date}}"
+        bindtap="selectDate">
+        <text class="date-week">{{item.week}}</text>
+        <text class="date-day">{{item.label}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="filter-row">
+    <scroll-view scroll-x class="dept-scroll" enhanced show-scrollbar="{{false}}">
+      <view
+        class="dept-chip {{activeDept === 0 ? 'active' : ''}}"
+        data-id="{{0}}"
+        bindtap="selectDept">全部科室</view>
+      <view
+        wx:for="{{departments}}"
+        wx:key="id"
+        class="dept-chip {{activeDept === item.id ? 'active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="selectDept">{{item.name}}</view>
+    </scroll-view>
+  </view>
+
+  <view class="section-title">可预约医生 <text class="count">{{visibleSchedules.length}}</text></view>
+
+  <view wx:if="{{loading}}" class="loading-list">
+    <view class="skeleton card" wx:for="{{[1,2,3]}}" wx:key="*this"></view>
+  </view>
+
+  <view wx:elif="{{visibleSchedules.length === 0}}" class="empty">
+    <view class="empty-icon">诊</view>
+    <view class="empty-title">这一天暂无可预约号源</view>
+    <view class="small">可以换个日期或科室看看</view>
+  </view>
+
+  <view wx:else class="doctor-list">
+    <view
+      wx:for="{{visibleSchedules}}"
+      wx:key="id"
+      class="doctor-card card {{item.disabled ? 'disabled' : ''}}"
+      data-id="{{item.id}}"
+      data-date="{{item.date}}"
+      bindtap="openSchedule">
+      <view class="doctor-avatar">{{item.initial}}</view>
+      <view class="doctor-main">
+        <view class="doctor-line">
+          <text class="doctor-name">{{item.doctorName}}</text>
+          <text class="tag {{item.visitType === 'EXPERT' ? 'tag-amber' : 'tag-blue'}}">{{item.visitTypeText}}</text>
+        </view>
+        <view class="doctor-dept">{{item.deptName}} · {{item.periodText}} {{item.timeRange}}</view>
+        <view class="doctor-meta">
+          <text class="slot-min">{{item.slotMinutes}} 分钟/号</text>
+          <text wx:if="{{item.status !== 'OPEN'}}" class="tag tag-gray">停诊</text>
+          <text wx:elif="{{item.availableSlots <= 0}}" class="tag tag-gray">已约满</text>
+          <text wx:else class="tag tag-teal">余 {{item.availableSlots}} 号</text>
+        </view>
+      </view>
+      <view class="doctor-arrow">›</view>
+    </view>
+  </view>
+
+  <view class="home-foot">仁心门诊部 · 预约成功后请按时到院</view>
+</view>
