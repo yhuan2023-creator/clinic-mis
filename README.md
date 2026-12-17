@@ -4,9 +4,9 @@
 
 系统采用“单体模块化 + 前后端分离”结构，后端 Spring Boot 3 + MyBatis-Plus + MySQL 8，前端 Vue 3 + Element Plus，最终打包为一个可执行 JAR，前端静态资源内置于 JAR 中。
 
-> **公开演示版说明**：本仓库是脱敏后的公开演示版，不含真实患者数据；医保接口为 Mock，微信登录默认 Mock。`application.yml` 中的数据库密码和安全密钥是公开演示值，**只能用于本地演示，生产环境必须通过环境变量替换**。
+> **公开演示版说明**：本仓库是脱敏后的公开演示版，不含真实患者数据；医保接口为 Mock；开发/演示配置下微信登录默认 Mock，正式环境按 3.5 配置真实 AppID/Secret。`application.yml` 中的数据库密码和安全密钥是公开演示值，**只能用于本地演示，生产环境必须通过环境变量替换**。
 >
-> **交付版提醒**：本文包含开发/演示说明。正式交付请先看 [交付说明-交付版.md](交付说明-交付版.md)；交付版用 `启动门诊系统.cmd` 读取 `.env`，以 `prod` 配置启动，不再创建演示账号，缺少密钥/数据库密码会拒绝启动。
+> **公开源码版运行提醒**：本仓库只包含源码，不包含 `.tools`、JDK、MySQL、已构建 JAR 和 `.env`，不能直接双击 `启动门诊系统.cmd`。请按 **3.0 公开源码版运行** 操作；正式部署细节见 [交付说明-交付版.md](交付说明-交付版.md)。
 
 ---
 
@@ -75,13 +75,17 @@
 │  ├─ schema.sql                34 张表、索引、生成列、审计只追加触发器
 │  └─ seed.sql                  科室/角色/权限/药品/检验项目/参数
 ├─ scripts/
+│  ├─ start-clinic-prod.ps1     正式/独立启动（读取 .env，初始化 MySQL 与库）
+│  ├─ start-clinic.ps1          开发机启动（需 .tools 与已构建 JAR）
+│  ├─ stop-clinic-prod.ps1      停止应用并备份数据库
 │  ├─ test-all.ps1              一键运行单元/集成/功能测试
 │  ├─ prepare-test-db.ps1       重建隔离测试库 clinic_test
 │  ├─ e2e-test.ps1              主流程端到端测试
 │  └─ e2e-extra.ps1             退费、结果未知、日结测试
 ├─ 测试说明.md                   测试分层、运行方式与协作流程
 ├─ 测试报告.md                   本轮测试执行结果与缺陷记录
-├─ .tools/                      项目内置 JDK17、Maven（开发用，不提交）
+├─ .env.example                 环境变量模板（不含真实密钥）
+├─ .tools/                      开发机 JDK17、Maven（公开仓库不含，不提交）
 └─ README.md
 ```
 
@@ -89,21 +93,85 @@
 
 ## 3. 快速启动（Windows）
 
-> **日常使用只需双击项目根目录的 `启动门诊系统.cmd`。**
-> 脚本会自动启动 MySQL 3307、恢复上次备份、启动应用 8080，并打开浏览器。
-> 停止时双击 `停止门诊系统.cmd`，它会先备份数据库再关闭服务。
-> 数据库实时文件位于 `%LOCALAPPDATA%\ClinicMIS\mysql-data`，停止脚本会把逻辑备份写到 `%LOCALAPPDATA%\ClinicMIS\backup\clinic-backup.sql`；该目录是固定目录，不受 `%TEMP%` 清理影响。首次启动若数据目录不存在，会自动初始化并从备份恢复。
+> **公开源码版请直接看 3.0。** 本仓库不带 JDK、MySQL、JAR 和 `.tools`；`启动门诊系统.cmd` 依赖开发机的 `.tools` 和已构建 JAR，不能直接双击运行。
+> 3.1–3.3 是开发机的手工启动方式，仅用于调试，路径可按实际目录调整。
 
-### 3.1 前置条件
+### 3.0 公开源码版运行（推荐）
+
+适合第一次运行的人：安装环境、构建 JAR、初始化独立数据库，再以 `prod` 配置启动。
+
+前置条件：Windows 10/11、JDK 17、Maven 3.9+、MySQL 8.0。
+
+**1. 下载并构建**
+
+```powershell
+git clone https://github.com/yhuan2023-creator/clinic-mis.git
+cd clinic-mis
+cd backend
+mvn -DskipTests package
+cd ..
+```
+
+生成 `backend\target\clinic-mis.jar`（约 37 MB，前端静态资源已打在 JAR 里）。
+
+**2. 配置 `.env`**
+
+在项目根目录复制 `.env.example` 为 `.env`，填写：
+
+```properties
+DB_PASSWORD=至少12位的数据库密码
+CLINIC_ADMIN_PASSWORD=至少8位的管理员密码（不要用 admin123）
+```
+
+再生成三个不同的密钥，分别填入 `CLINIC_AES_KEY`、`CLINIC_HMAC_KEY`、`CLINIC_JWT_SECRET`。在 PowerShell 中执行下面命令三次：
+
+```powershell
+[Convert]::ToBase64String((1..32 | ForEach-Object { Get-Random -Max 256 }))
+```
+
+如果 JDK 或 MySQL 不在默认安装路径，在 `.env` 中增加：
+
+```properties
+JAVA_HOME=C:\Program Files\Java\jdk-17
+MYSQL_HOME=C:\Program Files\MySQL\MySQL Server 8.0
+```
+
+如果本机 3307 端口已被占用：
+
+```properties
+MYSQL_PORT=3308
+CLINIC_PORT=8081
+```
+
+**3. 启动**
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\start-clinic-prod.ps1
+```
+
+脚本会初始化 `%LOCALAPPDATA%\ClinicMIS\mysql-data`、启动独立 MySQL 3307、导入 `schema.sql` / `seed.sql`、以 `prod` 配置启动应用。
+
+**4. 访问**
+
+打开 <http://127.0.0.1:8080>，用户名 `admin`，密码为 `.env` 中的 `CLINIC_ADMIN_PASSWORD`。
+
+> `prod` 模式只创建管理员，**不会创建 3.4 的演示账号**。需要医生、收费员、药房、检验账号时，登录后在“系统管理 → 用户管理”新建。3.4 的 `admin/admin123` 等账号只在开发/演示模式下创建，不要用于正式环境。
+
+### 3.1 开发机手工方式（可选）
+
+以下 3.1–3.3 是原开发机的手工启动方式，适合调试；普通使用者直接用 3.0 即可。
 
 - Windows 10/11
-- 项目内置 JDK 17：`.tools/jdk-17.0.21+9`（也可使用系统安装的 JDK 17）
-- MySQL 8.0（本机已安装，默认路径 `C:\Program Files\MySQL\MySQL Server 8.0`）
+- JDK 17（自行安装；开发机可放在 `.tools/jdk-17.0.21+9`）
+- Maven 3.9+（构建 JAR 需要）
+- MySQL 8.0（默认路径 `C:\Program Files\MySQL\MySQL Server 8.0`）
 - Node.js 20+（仅重新构建前端时需要）
 
 ### 3.2 初始化数据库
 
 项目开发期使用 **ASCII 临时目录 + 独立 3307 端口**，避免 MySQL 对中文路径处理异常。
+
+> 下面命令中的 `D:\ClinicMIS` 是示例项目路径、`%TEMP%\clinic-dev` 是示例数据目录，请按实际路径修改；普通运行请直接用 3.0。
 
 ```powershell
 $root = 'D:\ClinicMIS'
@@ -153,10 +221,10 @@ $mysql = 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe'
 ### 3.3 启动后端
 
 ```powershell
-$env:JAVA_HOME = 'D:\ClinicMIS\.tools\jdk-17.0.21+9'
+$env:JAVA_HOME = 'C:\Program Files\Java\jdk-17'
 $env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
 & "$env:JAVA_HOME\bin\java.exe" "-Dfile.encoding=UTF-8" `
-  -jar "D:\ClinicMIS\backend\target\clinic-mis.jar" `
+  -jar ".\backend\target\clinic-mis.jar" `
   --server.port=8080
 ```
 
@@ -165,6 +233,8 @@ $env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
 > 如果使用 `mvn spring-boot:run` 在中文路径下报 `ClassNotFoundException: com.clinic.ClinicApplication`，这是 Maven 插件在中文 classpath 下的已知问题；直接 `java -jar` 不受影响。打包后的 JAR 也可复制到 ASCII 目录（如 `%TEMP%\clinic-run`）运行。
 
 ### 3.4 演示账号
+
+> 下表列出的账号只在开发/演示模式（`clinic.demo.enabled=true`，即默认 profile）首次启动时创建；3.0 的 `prod` 模式只创建管理员。
 
 | 账号 | 密码 | 角色 | 用途 |
 | --- | --- | --- | --- |
@@ -176,15 +246,17 @@ $env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
 | `lab01` | `123456` | LAB_TECH | 检验 |
 | `finance01` | `123456` | FINANCE | 报表、财务日结 |
 
-> 正式使用前请修改所有默认密码，并替换 `application.yml` 中的开发密钥。
+> 开发/演示账号不要用于正式环境。正式使用请用 3.0 的 `prod` 模式，并在 `.env` / 环境变量中替换数据库密码和安全密钥。
 
 ### 3.5 微信小程序
 
+> 3.0 的 `prod` 配置按真实微信登录处理（`clinic.miniprogram.mock: false`），需要配置属于自己的 `WX_APPID`、`WX_SECRET`；只演示网页端可先不配置。下面第 2 步的免真实 AppID 联调适用于开发/演示 profile（默认 `WX_MOCK=true`）。
+
 1. 打开微信开发者工具 → 导入项目 → 目录选择 `miniprogram/`。
-2. 开发联调：`project.config.json` 中 `appid` 可先用 `touristappid`；后端默认 `WX_MOCK=true`，无需真实微信密钥即可登录。
+2. 开发联调：`project.config.json` 中 `appid` 可先用 `touristappid`；后端开发/演示配置默认 `WX_MOCK=true`，无需真实微信密钥即可登录。
 3. 真机调试：把 `miniprogram/app.js` 的 `apiBase` 改成电脑局域网地址（如 `http://192.168.1.20:8080/api`），并在开发者工具中关闭“校验合法域名”。
 4. 正式环境：
-   - 后端设置环境变量 `WX_APPID`、`WX_SECRET`、`WX_MOCK=false`；
+   - 后端在 `.env` 中设置 `WX_APPID`、`WX_SECRET`（`prod` 配置固定不使用 Mock）；
    - `project.config.json` 填入真实小程序 AppID；
    - 小程序后台把 API 域名配置为 HTTPS 域名（如 `https://clinic.example.com`），不要使用 IP。
 5. 小程序账号首次登录会自动创建 `PATIENT` 角色用户；患者在小程序绑定就诊人后可预约，到院由收费员在“预约管理 → 预约签到”完成签到并生成挂号单。
@@ -358,8 +430,8 @@ node build.mjs
 完整打包：
 
 ```powershell
-$env:JAVA_HOME = 'D:\ClinicMIS\.tools\jdk-17.0.21+9'
-& '.\.tools\apache-maven-3.9.16\bin\mvn.cmd' "-Dmaven.repo.local=$env:TEMP\clinic-m2" -f backend\pom.xml -DskipTests package
+cd backend
+mvn -DskipTests package
 ```
 
 产物：`backend/target/clinic-mis.jar`（约 37 MB，内含前端静态资源）。
@@ -369,7 +441,7 @@ $env:JAVA_HOME = 'D:\ClinicMIS\.tools\jdk-17.0.21+9'
 ## 8. 生产部署建议
 
 1. 将 MySQL 数据目录放在 ASCII 路径（如 `D:\ClinicMIS\mysql-data`），不要使用含中文的路径；配置定时全量备份与 binlog。
-2. 修改 `application.yml`：数据库密码、AES/HMAC/JWT 密钥全部改为环境变量注入；更换所有演示账号密码。
+2. 使用 `application-prod.yml`，通过 `.env` 或系统环境变量注入数据库密码、AES/HMAC/JWT 密钥；不要使用仓库中的演示值，也不要启用 3.4 的开发/演示账号。
 3. 使用 Nginx 托管 80/443，反向代理 `127.0.0.1:8080`，开启 HTTPS、访问日志与限流。
 4. 双机部署时，MySQL 主从/主备，应用无状态；补偿任务通过数据库唯一键保证多实例下不重复执行。
 5. 审计日志保留不少于 6 个月；建议按季度归档到独立存储，禁止应用账号执行 `DELETE`。
